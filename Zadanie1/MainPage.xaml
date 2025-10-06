@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Zadanie1.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
+            
+            <Label Text="Введите ФИО" />
+            <Entry x:Name="LastNameEntry" Placeholder="Фамилию"/>
+            <Entry x:Name="FirstNameEntry" Placeholder="Имя"/>
+            <Entry x:Name="MiddleNameEntry" Placeholder="Отчество"/>
+            
+            <Label Text="Возраст" />
+            <Slider x:Name="AgeSlider" Minimum="0" Maximum="100" ValueChanged="OnAgeChanged"/>
+            <Stepper x:Name="AgeStepper" Minimum="0" Maximum="100" Increment="1" ValueChanged="OnAgeChanged"/>
+            <Label x:Name="AgeLabel" Text="Возраст: 0" />
+            
+            <Label Text="Введите номер телефона" />
+            <Entry x:Name="PhoneEntry" Placeholder="Номер телефона"
+                   TextChanged="OnPhoneTextChanged"
+                   Keyboard="Telephone" TextColor="Red"/>
+            
+            <Label Text="Пол" />
+            <StackLayout Orientation="Horizontal">
+                <RadioButton Content="Мужской" GroupName="Gender"/>
+                <RadioButton Content="Женский" GroupName="Gender"/>
+            </StackLayout>
+            
+            <StackLayout Orientation="Horizontal" Spacing="10">
+                <Label Text="Согласие с условиями" VerticalOptions="Center"/>
+                <Switch x:Name="AgreementSwitch" Toggled="OnAgreementToggled"/>
+            </StackLayout>
+            
+            <Button x:Name="SubmitButton"
+                    Text="Отправить"
+                    IsEnabled="False"/>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
